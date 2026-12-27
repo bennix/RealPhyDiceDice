@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-28 0 776 610" fill="none">
+ <defs>
+  <linearGradient id="wood" x2="0" y2="1">
+   <stop stop-color="#ffce7e"/><stop offset=".58" stop-color="#d59048"/><stop offset="1" stop-color="#eda958"/>
+  </linearGradient>
+  <linearGradient id="side">
+   <stop stop-color="#57321e"/><stop offset=".12" stop-color="#aa5e2a"/><stop offset=".44" stop-color="#b56b37"/><stop offset=".46" stop-color="#754123"/><stop offset=".84" stop-color="#93522c"/><stop offset=".85" stop-color="#532f22"/><stop offset="1" stop-color="#814422"/>
+  </linearGradient>
+  <linearGradient id="edge"><stop stop-color="#48281c"/><stop offset=".51" stop-color="#68351e"/><stop offset="1" stop-color="#a36234"/></linearGradient>
+  <radialGradient id="baize">
+   <stop stop-color="#268462"/><stop offset=".72" stop-color="#12634c"/><stop offset="1" stop-color="#094739"/>
+  </radialGradient>
+  <linearGradient id="base" x2=".3" y2="1"><stop stop-color="#fffae8"/><stop offset="1" stop-color="#efe0bd"/></linearGradient>
+  <linearGradient id="left" x2="1" y2="1"><stop stop-color="#fef3d7"/><stop offset="1" stop-color="#e8ce9f"/></linearGradient>
+  <linearGradient id="right" x2=".3" y2="1"><stop stop-color="#ddbd8d"/><stop offset="1" stop-color="#b68b62"/></linearGradient>
+  <linearGradient id="pip" x2=".28" y2="1"><stop stop-color="#0a1813"/><stop offset="1" stop-color="#273e33"/></linearGradient>
+  <linearGradient id="vermilion" x2="0" y2="1"><stop stop-color="#b7301c"/><stop offset="1" stop-color="#ee4d2f"/></linearGradient>
+  <linearGradient id="redLeft" x2=".5" y2="1"><stop stop-color="#f65936"/><stop offset="1" stop-color="#cc321e"/></linearGradient>
+  <linearGradient id="redRight" x2="0" y2="1"><stop stop-color="#ae2e1c"/><stop offset="1" stop-color="#80291e"/></linearGradient>
+  <pattern id="print" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2h1m1 2h1" stroke="#331a08" stroke-opacity=".21" stroke-width="1.2"/></pattern>
+  <pattern id="grain" width="94" height="19" patternUnits="userSpaceOnUse"><path d="M-2 5Q19 -1 44 5T96 5M-2 11Q22 6 44 11T96 11M15 15h33m22 1h21" stroke="#5d2b11" stroke-opacity=".23" stroke-linecap="round" stroke-width="2"/></pattern>
+  <filter id="blur" x="-70%" y="-120%" width="240%" height="340%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="shadow" x="-40%" y="-60%" width="180%" height="240%"><feGaussianBlur stdDeviation="5"/></filter>
+  <path id="rim" d="M-117 -258H114Q123 -258 130 -252L278 -122Q286 -115 286 -104V105Q286 116 278 123L130 252Q123 258 114 258H-114Q-123 258 -130 252L-278 123Q-286 116 -286 105V-105Q-286 -116 -277 -124L-130 -252Q-123 -258 -117 -258Z"/>
+  <g id="plate" transform="matrix(1 .16 -.49 .54 360 363)"><use xlink:href="#rim"/></g>
+  <path id="shell" d="M-10 -97Q0 -102 10 -97L81 -58Q91 -53 91 -41V40Q91 51 82 57L10 99Q0 105 -10 99L-82 57Q-91 51 -91 39V-40Q-91 -53 -81 -58Z"/>
+  <path id="l" d="M-90 -43Q-90 -50 -82 -46L-9 -6Q-3 -2 -3 6V91Q-3 100 -12 96L-81 55Q-90 49 -90 39Z"/>
+  <path id="r" d="M90 -43Q90 -50 82 -46L9 -6Q3 -2 3 6V91Q3 100 12 96L81 55Q90 49 90 39Z"/>
+  <path id="cap" d="M-9 -95Q0 -100 9 -95L80 -56Q86 -52 80 -48L9 -10Q0 -5 -9 -10L-80 -48Q-86 -52 -80 -56Z"/>
+  <g id="ivory">
+   <use xlink:href="#shell" fill="url(#base)" stroke="#633c26" stroke-width="2.2"/>
+   <use xlink:href="#l" fill="url(#left)"/><use xlink:href="#r" fill="url(#right)"/>
+   <use xlink:href="#cap" fill="#fffaea"/><use xlink:href="#shell" fill="url(#print)" opacity=".44"/>
+   <path d="M-85 -39V37Q-85 46 -78 50M-76 -48L-10 -11Q-1 -6 6 -9L75 -47" stroke="#fffcef" stroke-width="3.8" stroke-linecap="round"/>
+  </g>
+  <circle id="dot" r="9.6"/>
+  <g id="two"><use xlink:href="#dot" x="-23" y="-23"/><use xlink:href="#dot" x="23" y="23"/></g>
+  <g id="three"><use xlink:href="#two"/><use xlink:href="#dot"/></g>
+  <g id="four"><use xlink:href="#two"/><use xlink:href="#two" transform="scale(-1 1)"/></g>
+  <g id="five"><use xlink:href="#four"/><use xlink:href="#dot"/></g>
+  <g id="six"><use xlink:href="#four"/><use xlink:href="#dot" x="-23"/><use xlink:href="#dot" x="23"/></g>
+  <path id="star" d="M0 -22Q2 -3 17 0Q3 2 0 22Q-3 3 -17 0Q-3 -3 0 -22Z"/>
+ </defs>
+ <use xlink:href="#plate" transform="translate(4 59)" fill="#653813" filter="url(#blur)" opacity=".29"/>
+ <use xlink:href="#plate" transform="translate(1 50)" fill="#371a0e" filter="url(#shadow)" opacity=".38"/>
+ <use xlink:href="#plate" transform="translate(0 45)" fill="#502f22" stroke="#422919" stroke-width="4"/>
+ <use xlink:href="#plate" transform="translate(0 25)" fill="url(#side)" stroke="#683c22" stroke-width="45"/>
+ <use xlink:href="#plate" transform="translate(0 36)" fill="url(#side)" stroke="#e3a460" stroke-width="2.3"/>
+ <use xlink:href="#plate" transform="translate(0 32)" fill="url(#grain)" stroke="#69341b" stroke-width="1.5"/>
+ <use xlink:href="#plate" transform="translate(0 9)" fill="#60331c" stroke="#552b19" stroke-width="4"/>
+ <g transform="matrix(1 .16 -.49 .54 360 363)">
+  <use xlink:href="#rim" fill="url(#wood)" stroke="#6e3e21" stroke-width="5"/>
+  <use xlink:href="#rim" fill="url(#grain)"/>
+  <use xlink:href="#rim" transform="scale(.985)" stroke="#ffdb91" stroke-width="3"/>
+  <use xlink:href="#rim" transform="scale(.906)" fill="url(#edge)" stroke="#f5c577" stroke-width="5"/>
+  <use xlink:href="#rim" transform="scale(.896)" stroke="#693314" stroke-width="4"/>
+  <use xlink:href="#rim" transform="translate(0 18) scale(.85 .81)" fill="url(#baize)" stroke="#452819" stroke-width="6"/>
+  <use xlink:href="#rim" transform="translate(0 18) scale(.85 .81)" fill="url(#print)"/>
+  <use xlink:href="#rim" transform="translate(0 18) scale(.808 .767)" stroke="#cdae66" stroke-width="2.7"/>
+  <use xlink:href="#rim" transform="translate(0 18) scale(.784 .743)" stroke="#cdae66" stroke-dasharray="7 7" stroke-width="1.7"/>
+  <g transform="translate(0 18)" stroke="#deb971" opacity=".48">
+   <circle r="95" stroke-width="2"/><circle r="86" stroke-width="3" stroke-dasharray="3 6"/>
+   <path d="M0 -79 12 -16 56 -56 16 -12 79 0 16 12 56 56 12 16 0 79 -12 16 -56 56 -16 12 -79 0 -16 -12 -56 -56 -12 -16Z" fill="#dfb767" stroke-width="1.2"/>
+  </g>
+  <g fill="#ffd784" stroke="#804323" stroke-width="2">
+   <circle cx="112" cy="246" r="6"/><circle cx="-112" cy="246" r="6"/><circle cx="-272" cy="104" r="6"/><circle cx="-272" cy="-104" r="6"/><circle cx="272" cy="104" r="6"/><circle cx="272" cy="-104" r="6"/><circle cx="112" cy="-246" r="6"/><circle cx="-112" cy="-246" r="6"/>
+  </g>
+ </g>
+ <g fill="#092a1c" filter="url(#blur)">
+  <ellipse cx="223" cy="347" rx="84" ry="38" opacity=".72"/><ellipse cx="389" cy="413" rx="77" ry="37" opacity=".8"/><ellipse cx="522" cy="339" rx="49" ry="24" opacity=".62"/>
+ </g>
+ <g stroke="#997e48" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 9">
+   <path d="M77 253C16 97 225 46 307 199M470 117Q590 88 628 196"/>
+ </g>
+ <g fill="#dda243">
+   <use xlink:href="#star" transform="translate(151 127) scale(.97)"/><use xlink:href="#star" transform="translate(463 61) scale(.56)"/>
+   <use xlink:href="#star" transform="translate(637 180) scale(1.16)"/><use xlink:href="#star" transform="translate(69 488) scale(.68)"/>
+   <use xlink:href="#star" transform="translate(599 500) scale(.64)"/>
+ </g>
+ <g stroke="#b57d41" stroke-width="3.5" stroke-linecap="round"><path d="M237 90l35 21M245 71l34 28M583 155l15 -21m-6 29 20 -12"/></g>
+ <g transform="translate(195 257) rotate(-17) scale(.97)">
+  <use xlink:href="#ivory"/>
+  <use xlink:href="#four" transform="matrix(.86 .47 -.86 .47 0 -53)" fill="url(#vermilion)"/>
+  <use xlink:href="#five" transform="matrix(.9 .5 0 .99 -46 24)" fill="url(#pip)"/>
+  <use xlink:href="#six" transform="matrix(.9 -.5 0 .99 46 24)" fill="#262e24"/>
+ </g>
+ <g transform="translate(418 154) rotate(14) scale(1.32)">
+  <use xlink:href="#ivory"/>
+  <use xlink:href="#three" transform="matrix(.86 .47 -.86 .47 0 -53)" fill="url(#pip)"/>
+  <circle transform="matrix(.9 .5 0 .99 -46 24)" r="20" fill="url(#vermilion)"/>
+  <use xlink:href="#five" transform="matrix(.9 -.5 0 .99 46 24)" fill="url(#pip)"/>
+ </g>
+ <g transform="translate(398 358) rotate(9) scale(.83)">
+  <use xlink:href="#shell" fill="#ef5439" stroke="#792e1a" stroke-width="2.4"/>
+  <use xlink:href="#l" fill="url(#redLeft)"/><use xlink:href="#r" fill="url(#redRight)"/><use xlink:href="#cap" fill="#ff704b"/>
+  <use xlink:href="#shell" fill="url(#print)"/>
+  <path d="M-84 -43L-8 -2Q0 2 9 -3L81 -44M-86 -40V32" stroke="#ff9164" stroke-width="4"/>
+  <use xlink:href="#five" transform="matrix(.86 .47 -.86 .47 0 -53)" fill="#fff6d9"/>
+  <use xlink:href="#three" transform="matrix(.9 .5 0 .99 -46 24)" fill="#fff6d9"/>
+  <use xlink:href="#six" transform="matrix(.9 -.5 0 .99 46 24)" fill="#ffe4c3"/>
+ </g>
+ <g transform="translate(559 292) rotate(25) scale(.59)">
+   <use xlink:href="#ivory"/><use xlink:href="#two" transform="matrix(.86 .47 -.86 .47 0 -53)" fill="#263428"/>
+   <use xlink:href="#six" transform="matrix(.9 .5 0 .99 -46 24)" fill="url(#pip)"/>
+   <use xlink:href="#four" transform="matrix(.9 -.5 0 .99 46 24)" fill="url(#vermilion)"/>
+ </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" stroke="none" viewBox="0 0 54 50" aria-hidden="true" class="mark">
+          <g transform="rotate(-12 27 25)">
+            <path fill="#c53325" d="M9 13Q9 10 13 9L29 4Q32 3 35 5L49 13Q51 14 50 18L47 36Q47 39 44 40L27 46Q24 47 21 45L9 35Q7 34 7 31Z"/>
+            <path fill="#f35840" d="M10 12Q10 10.5 14 9L28 4Q32 3 35 5L49 13Q50 15 47 16L30 22Q27 23 25 21.5Z"/>
+            <path fill="#e5412b" d="M9 13.5 24 23Q26 24 25.5 27L23.4 43Q23 45 21 44.5L9 35Q7 34 7 31Z"/>
+            <g fill="#fff8e8">
+              <ellipse cx="29" cy="12.8" rx="5.1" ry="3.1"/>
+              <g transform="matrix(1 .61 -.115 1 12 21)"><ellipse rx="2.45" ry="2.8"/><ellipse cx="5" cy="5" rx="2.45" ry="2.8"/><ellipse cx="10" cy="10" rx="2.45" ry="2.8"/></g>
+              <g transform="matrix(1 -.35 -.12 1 32 26)"><circle r="2.55"/><circle cx="12" r="2.55"/><circle cx="6" cy="6" r="2.55"/><circle cy="12" r="2.55"/><circle cx="12" cy="12" r="2.55"/></g>
+            </g>
+          </g>
+        </svg>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf6ea">
+<title>物理骰子 · Dice Lab | 3D 投掷台与双人对局</title>
+<meta name="description" content="在浏览器里观察刚体骰子摇晃、下落和碰撞。可连续投掷、导出 Excel，或和朋友用虚拟美元进行双骰大小对局。">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="die" viewBox="0 0 24 24"><g transform="rotate(-16 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M12 12h.1M16 16h.1M8 16h.1M16 8h.1" stroke-width="3"/></g></symbol>
+  <symbol id="pair" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2c0-6 14-6 14 0v2M16 4q6 3 0 6m2 4q4 1 4 5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+</defs></svg>
+<header class="wrap">
+  <a class="logo" href="./"><img width="44" height="42" alt="" src="assets/mark.svg">物理骰子 <span>DICE LAB</span></a>
+  <nav><a href="#how">投掷原理</a><a href="#rules">对局规则</a><a href="#faq">常见问题</a></nav>
+  <a class="offline" href="dice-lab.zip" download="物理骰子.zip"><svg><use href="#download"/></svg>下载离线版</a>
+</header>
+<main>
+ <section class="wrap hero">
+  <div class="copy">
+    <div class="eyebrow"><i></i>3D 刚体模拟 · DICE LAB</div>
+    <h1>让物理<br>决定点数<span>。</span></h1>
+    <p>六枚骰子摇晃 50 次，从一米高处落下。看它们碰撞、弹跳，直到最后一枚停稳。</p>
+    <div class="actions">
+      <a class="button main" href="lab.html"><svg><use href="#die"/></svg>开始投掷<svg><use href="#arrow"/></svg></a>
+      <a class="button alt" href="lab.html?mode=duel"><svg><use href="#pair"/></svg>双骰对局</a>
+    </div>
+  </div>
+  <img class="hero-art" src="assets/tray.svg" alt="象牙白和朱红色骰子在八角木框绿毡盘上弹起的插画" width="776" height="610" fetchpriority="high">
+ </section>
+ <dl class="wrap specs">
+  <div><dt>每枚质量</dt><dd>5 <small>克</small></dd></div>
+  <div><dt>每轮摇晃</dt><dd>50 <small>次</small></dd></div>
+  <div><dt>底门高度</dt><dd>1 <small>米</small></dd></div>
+  <div><dt>每秒物理计算</dt><dd>360 <small>步</small></dd></div>
+ </dl>
+ <section class="wrap mechanics" id="how">
+  <div>
+   <div class="eyebrow"><i></i>投掷原理</div>
+   <h2>从摇晃到停稳</h2>
+   <div class="stages" aria-label="投掷过程截图">
+    <button aria-pressed="true" data-view="shake"><em>01</em><span><b>封闭摇晃</b>每枚骰子有不同的重心。容器每秒往复 6 次，骰子与盒壁、其他骰子不断碰撞。</span></button>
+    <button aria-pressed="false" data-view="fall"><em>02</em><span><b>开门下落</b>第 50 次摇晃结束，底门打开。骰子保持此刻的姿态、速度和自转，自然落下。</span></button>
+    <button aria-pressed="false" data-view="result"><em>03</em><span><b>判读点数</b>所有骰子平放并稳定 0.24 秒后，读取朝上的点数。可连续投掷，随时导出 Excel。</span></button>
+   </div>
+  </div>
+  <figure>
+   <img id="stage" src="assets/shake.jpg" width="1126" height="555" loading="lazy" alt="六枚骰子在透明容器内摇晃">
+   <figcaption>投掷台截图 <span>01 / 03</span></figcaption>
+  </figure>
+ </section>
+ <section id="rules">
+  <div class="wrap rules">
+   <div>
+    <div class="eyebrow"><i></i>同屏双人</div>
+    <h2>两枚骰子，猜大还是小？</h2>
+    <p>双方各有 $500 虚拟余额，每局各押 $50。只有一方猜对时，赢家拿走对方的 $50。双方同对、同错或掷出 7 点，余额不变。</p>
+    <a class="button main" href="lab.html?mode=duel">开始双骰对局<svg><use href="#arrow"/></svg></a>
+   </div>
+   <div class="score" aria-label="两枚骰子总点数"><div>小<b>2 – 6</b></div><div>和<b>7</b></div><div>大<b>8 – 12</b></div></div>
+  </div>
+ </section>
+ <section class="wrap faq" id="faq">
+   <h2>常见问题</h2>
+   <div>
+    <details><summary>点数是怎么产生的？</summary><p>程序根据骰子停稳后的朝向读取点数。默认离线，初始条件相同就能复现结果。打开「大气噪声」后，RANDOM.ORG 提供的噪声只用于初始姿态和速度。偏心会影响落点概率，不保证每面等概率。</p></details>
+    <details><summary>如何连续投掷和导出记录？</summary><p>打开「连续投掷」即可自动记录。点击停止、关闭开关或按空格键，当前轮完成后就会停止。点「导出 Excel」保存各组点数、合计、物理参数和对局结果。连续模式不参与押注。</p></details>
+    <details><summary>离线版怎么用？</summary><p>点击「下载离线版」，解压后用支持 WebGL 2 和 WebAssembly 的浏览器打开 HTML 文件。只有开启大气噪声时需要联网。记录保存在当前浏览器，换设备前请先导出。</p></details>
+    <details><summary>对局余额可以提现吗？</summary><p>余额只用于同屏对局计分。没有充值、转账或提现功能。余额不足时可以重置，之前的投掷记录会保留。</p></details>
+   </div>
+ </section>
+</main>
+<footer class="wrap"><a class="logo" href="./"><img width="32" height="32" alt="" src="assets/mark.svg">物理骰子 <span>DICE LAB</span></a><a href="https://github.com/bennix/RealPhyDiceDice">GitHub ↗</a></footer>
+<script>
+const shots=['六枚骰子在透明容器内摇晃','底门打开，骰子落向桌面','骰子停稳后的俯斜视图']
+const buttons=document.querySelectorAll('[data-view]')
+const stage=document.getElementById('stage')
+buttons.forEach((button,i)=>button.onclick=()=>{
+  buttons.forEach(el=>el.setAttribute('aria-pressed',el===button))
+  stage.src='assets/'+button.dataset.view+'.jpg'
+  stage.alt=shots[i]
+  document.querySelector('figcaption span').textContent='0'+(i+1)+' / 03'
+})
+</script>
+</body>
+</html>

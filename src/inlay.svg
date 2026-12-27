@@ -1,0 +1,24 @@
+<svg class="emblem" aria-hidden="true" viewBox="-184 -104 368 208" fill="none" stroke="currentColor">
+  <defs>
+    <path id="arc" d="M-67 0a67 67 0 1 1 134 0"/>
+    <g id="wing">
+      <path d="M-89 -4h-42l-14 4 14 4h42" fill="currentColor" stroke="none"/>
+      <path d="M-105 -9h-25l-9 -3h34l6 3zm0 18h-25l-9 3h34l6 -3z" stroke="none" fill="currentColor"/>
+      <path d="M-179 0l14 -3 14 3-14 3z" fill="currentColor"/>
+      <circle cx="-95" r="5" fill="currentColor"/>
+    </g>
+    <g id="beam" fill="currentColor" stroke="none">
+      <path d="M0 -52 9 -10 0 0 -9 -10Z M-24 -25 -7 -12 -10 -7Z"/>
+    </g>
+  </defs>
+  <circle r="87" stroke-width="1.5"/>
+  <circle r="82" stroke-width="2.5"/>
+  <circle r="59" stroke-width="1.3"/>
+  <circle r="54" stroke-width="1.8" stroke-dasharray="1.1 4.12"/>
+  <use href="#wing"/><use href="#wing" transform="scale(-1,1)"/>
+  <text fill="currentColor" stroke="none" font-family="Georgia,serif" font-weight="700" font-size="14" letter-spacing="4.5" text-anchor="middle"><textPath href="#arc" startOffset="50%">DICE LAB</textPath></text>
+  <path d="M-70 -37Q-86 20 -28 67Q-84 35 -70 -37M70 -37Q86 20 28 67Q84 35 70 -37" fill="currentColor" stroke="none"/>
+  <path d="M-3 68 0 61 3 68 10 70 3 72 0 79 -3 72 -10 70Z M-17 64l4 4 -4 4 -4-4Z M17 64l4 4 -4 4 -4-4Z" fill="currentColor"/>
+  <use href="#beam"/><use href="#beam" transform="rotate(90)"/><use href="#beam" transform="rotate(180)"/><use href="#beam" transform="rotate(270)"/>
+  <circle r="18" stroke-width="1.5"/><circle r="10" fill="currentColor"/>
+</svg>

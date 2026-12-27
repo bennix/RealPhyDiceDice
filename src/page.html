@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src https://www.random.org/integers/; img-src data:">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>物理骰子 · Dice Lab</title>
+  <style>/*style*/</style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z M15 8q4 4 0 8 M18 4.8q7 7.2 0 14.4"/></symbol>
+      <symbol id="muted" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z M16 9l6 6m0-6-6 6"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+      <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+      <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5m0-9v.2"/></symbol>
+      <symbol id="file" viewBox="0 0 24 24"><path d="M13.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5zM13 2v7h7M8.7 12l5 6m0-6-5 6"/></symbol>
+      <symbol id="clock" viewBox="0 0 24 24"><path d="M3 5v5h5M3.2 10a9 9 0 1 1 .8 6M12 7v5l3.5 2"/></symbol>
+      <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 1 1h10q1 0 1-1l1-14M10 10v7m4-7v7"/></symbol>
+      <symbol id="cast" viewBox="0 0 28 28"><g transform="rotate(-19 14 14)">
+        <rect x="4" y="4" width="20" height="20" rx="4.7"/>
+        <g fill="currentColor" stroke="none"><circle cx="9.3" cy="9.3" r="1.65"/><circle cx="18.7" cy="9.3" r="1.65"/><circle cx="14" cy="14" r="1.65"/><circle cx="9.3" cy="18.7" r="1.65"/><circle cx="18.7" cy="18.7" r="1.65"/></g></g></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 54 50" aria-hidden="true" class="mark">
+          <g transform="rotate(-12 27 25)">
+            <path fill="#c53325" d="M9 13Q9 10 13 9L29 4Q32 3 35 5L49 13Q51 14 50 18L47 36Q47 39 44 40L27 46Q24 47 21 45L9 35Q7 34 7 31Z"/>
+            <path fill="#f35840" d="M10 12Q10 10.5 14 9L28 4Q32 3 35 5L49 13Q50 15 47 16L30 22Q27 23 25 21.5Z"/>
+            <path fill="#e5412b" d="M9 13.5 24 23Q26 24 25.5 27L23.4 43Q23 45 21 44.5L9 35Q7 34 7 31Z"/>
+            <g fill="#fff8e8">
+              <ellipse cx="29" cy="12.8" rx="5.1" ry="3.1"/>
+              <g transform="matrix(1 .61 -.115 1 12 21)"><ellipse rx="2.45" ry="2.8"/><ellipse cx="5" cy="5" rx="2.45" ry="2.8"/><ellipse cx="10" cy="10" rx="2.45" ry="2.8"/></g>
+              <g transform="matrix(1 -.35 -.12 1 32 26)"><circle r="2.55"/><circle cx="12" r="2.55"/><circle cx="6" cy="6" r="2.55"/><circle cy="12" r="2.55"/><circle cx="12" cy="12" r="2.55"/></g>
+            </g>
+          </g>
+        </svg>
+        <h1>物理骰子</h1><span class="wordmark">DICE LAB</span>
+      </div>
+      <nav>
+        <button id="duelMode" type="button">双骰对局</button>
+        <label class="repeat source" title="开启后联网获取大气噪声，仅用于装入容器时的姿态和速度">大气噪声<input type="checkbox" role="switch" id="atmosphere"><span></span></label>
+        <button id="about" aria-label="查看物理参数与重心">物理参数<svg><use href="#info"/></svg></button>
+        <span class="split"></span>
+        <button class="icon" id="sound" title="关闭音效" aria-label="音效" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+        <button class="icon" id="view" title="切换俯视图，拖动台面可旋转视角" aria-label="切换俯视图"><svg><use href="#cube"/></svg></button>
+        <button class="icon" id="expandView" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+      </nav>
+    </header>
+
+    <section class="frame" aria-label="三维投掷台">
+      <div class="felt">
+        <div class="plane">
+          <div class="inlay" aria-hidden="true"><b></b><b></b><b></b><b></b><i></i></div>
+          <!--emblem-->
+        </div>
+        <canvas id="dice" aria-label="三维物理骰子，尚未投掷"></canvas>
+        <span id="tag" hidden></span>
+        <span id="altitude" hidden></span>
+        <output id="notice" hidden></output>
+      </div>
+    </section>
+
+    <section class="duel" id="duel" aria-label="双骰对局" hidden>
+      <div class="player">
+        <div>我方 <strong id="mine">$500</strong></div>
+        <button data-seat="0" aria-pressed="false" aria-label="我方押小">小</button>
+        <button data-seat="0" aria-pressed="false" aria-label="我方押大">大</button>
+      </div>
+      <div class="duel-info">
+        <strong id="verdict" aria-live="polite">每方押 $50 · 虚拟美元</strong>
+        <small>2–6 小　7 和　8–12 大</small>
+      </div>
+      <div class="player rival">
+        <div>对家 <strong id="theirs">$500</strong></div>
+        <button data-seat="1" aria-pressed="false" aria-label="对家押小">小</button>
+        <button data-seat="1" aria-pressed="false" aria-label="对家押大">大</button>
+      </div>
+      <div class="duel-note">双方各选一次再投掷，同对或同错不输赢。<button id="restart">重置余额</button></div>
+    </section>
+    <section class="controls" aria-label="投掷控制">
+      <div class="count">
+        <label for="number">骰子组数</label>
+        <div class="stepper">
+          <button aria-label="减少一组" id="minus"><svg><path d="M4 10h12"/></svg></button>
+          <output id="number">6</output>
+          <button aria-label="增加一组" id="plus"><svg><path d="M4 10h12m-6-6v12"/></svg></button>
+        </div>
+      </div>
+      <button id="roll" disabled aria-keyshortcuts="Space" title="按住按钮或空格键蓄力，松开投掷">
+        <svg><use href="#cast"/></svg><span>投掷骰子</span>
+      </button>
+      <label class="repeat">连续投掷<input type="checkbox" role="switch" id="repeat"><span></span><small id="progress" aria-live="polite" hidden></small></label>
+    </section>
+    <section class="ledger" aria-label="投掷记录">
+      <div class="ledger-head">
+        <h2><svg><use href="#clock"/></svg>投掷记录</h2><span id="rounds">0 轮</span>
+        <button id="export" disabled><svg><use href="#file"/></svg>导出 Excel</button>
+        <button class="icon" id="clear" aria-label="清空记录" title="清空记录" disabled><svg><use href="#trash"/></svg></button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>轮次</th><th>时间</th><th>各组点数</th><th>合计</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="empty">暂无投掷记录</div>
+      </div>
+      <button id="more" hidden>显示更多记录</button>
+    </section>
+    <footer><span>每轮摇晃 50 次</span><span>底门高度 1 m</span><span>每枚 5 g</span><span>长按蓄力，松开投掷</span><span>拖动旋转视角，双击复位</span></footer>
+  </main>
+  <dialog id="details" aria-labelledby="aboutTitle">
+    <form method="dialog"><h2 id="aboutTitle">物理参数</h2><button class="icon" aria-label="关闭"><svg><use href="#close"/></svg></button></form>
+    <h3>每枚 5 克，重心各不相同</h3>
+    <p>边长 5 厘米，按 4 克薄壳和 1 克内配重建模。下表是各组重心相对几何中心的偏移，方向随骰子一起转动。</p>
+    <ul id="params"></ul>
+    <h3>初始姿态和速度</h3>
+    <p>默认离线，沿用上一轮的朝向。开启「大气噪声」后，联网从 RANDOM.ORG 分批读取数据，每枚用 12 字节决定装入时的朝向、线速度和角速度。数据不足且无法联网时暂停。</p>
+    <p>长按按钮或空格键可在装入时施加力偶。每侧冲量从 1.30 mN·s 开始，每秒增加 1.00 mN·s，最大 2.50 mN·s。</p>
+    <h3>摇晃 50 次，打开底门</h3>
+    <p>封闭容器每秒往复 6 次。第 50 次结束时，距台面 1 米的底门瞬间打开。每枚刚体保留当时的位置、姿态和速度，自然落下。重力加速度 9.81 m/s²，每秒计算 360 步，开门后以 0.62 倍速播放。</p>
+    <h3>停稳后判读朝上的面</h3>
+    <p>平放并稳定 0.24 秒后才记分，斜靠或叠放时整轮重投。轻点骰子可查看组号。记录仅保存在当前浏览器中。</p>
+    <p>不调用伪随机数生成器。物理模拟是确定性的，外部随机性取决于噪声源。偏心会影响各面的概率。</p>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="clearTitle">
+    <h2 id="clearTitle">清空全部投掷记录？</h2>
+    <p>清空后无法恢复。你可以先导出 Excel 保存记录。</p>
+    <form method="dialog"><button value="cancel">取消</button><button value="clear">确认清空</button></form>
+  </dialog>
+  <dialog id="newMatch" aria-labelledby="resetTitle">
+    <h2 id="resetTitle">重置双方余额？</h2>
+    <p>双方都将恢复到 $500 虚拟美元，保留已有投掷记录。</p>
+    <form method="dialog"><button value="cancel">取消</button><button value="clear">确认重置</button></form>
+  </dialog>
+  <noscript>请启用 JavaScript 进行三维投掷。</noscript>
+  <script>/*script*/</script>
+</body>
+</html>
