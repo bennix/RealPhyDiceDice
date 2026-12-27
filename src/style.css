@@ -201,6 +201,8 @@ dialog:has(button[value=clear]) button:last-child{background:#c9442b;color:var(-
 .player button[aria-pressed=true]{background:#195e4d;color:#fffaf1;border-color:#134c3b;box-shadow:0 2px #0c4133}
 .player button:last-child[aria-pressed=true]{background:#dc492f;border-color:#b93520;box-shadow:0 2px #9a2c1c}
 .rival{justify-self:end}
+#autoPick{grid-column:1/-1;display:grid;place-items:center;min-width:105px;height:44px;border-radius:10px;background:#f3eee1;color:#704937;font-weight:600}
+@media(max-width:820px){#autoPick{height:36px}}
 .duel-info,.duel-note{text-align:center}
 .duel-info small,td small{display:block;color:#69665d;margin-top:5px}
 .duel-note{grid-column:1/-1;font-size:13px;color:#686860}

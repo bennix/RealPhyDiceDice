@@ -1,5 +1,19 @@
+import { Throw, top } from './physics.js'
+
 export const START=500, STAKE=50
 export const canPlay=balance=>balance>=STAKE && balance<=2*START-STAKE
+
+// An isolated rigid-body trial, completed before either scoring die is thrown.
+// No player selection or scoring result is an input.
+export function computerPick(pose,impulse) {
+  const trial=new Throw([pose],false,impulse)
+  try {
+    let values
+    while (!values) values=trial.step()
+    const face=values[0] ?? top(pose.m)
+    return face<=3?'小':'大'
+  } finally {trial.free()}
+}
 
 // This only sees a completed physical roll. Neither pick affects the solver.
 export function settle(balance,picks,values) {

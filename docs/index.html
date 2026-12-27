@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf6ea">
 <title>物理骰子 · Dice Lab | 3D 投掷台与双人对局</title>
-<meta name="description" content="在浏览器里观察刚体骰子摇晃、下落和碰撞。可连续投掷、导出 Excel，或和朋友用虚拟美元进行双骰大小对局。">
+<meta name="description" content="在浏览器里观察刚体骰子摇晃、下落和碰撞。可连续投掷、导出 Excel，或与电脑、朋友进行双骰大小对局。">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="home.css">
 </head>
@@ -29,7 +29,7 @@
     <p>六枚骰子摇晃 50 次，从一米高处落下。看它们碰撞、弹跳，直到最后一枚停稳。</p>
     <div class="actions">
       <a class="button main" href="lab.html"><svg><use href="#die"/></svg>开始投掷<svg><use href="#arrow"/></svg></a>
-      <a class="button alt" href="lab.html?mode=duel"><svg><use href="#pair"/></svg>双骰对局</a>
+      <a class="button alt" href="lab.html?mode=duel&amp;v=2"><svg><use href="#pair"/></svg>双骰对局</a>
     </div>
   </div>
   <img class="hero-art" src="assets/tray.svg" alt="象牙白和朱红色骰子在八角木框绿毡盘上弹起的插画" width="776" height="610" fetchpriority="high">
@@ -58,10 +58,10 @@
  <section id="rules">
   <div class="wrap rules">
    <div>
-    <div class="eyebrow"><i></i>同屏双人</div>
+    <div class="eyebrow"><i></i>电脑对家 · 同屏双人</div>
     <h2>两枚骰子，猜大还是小？</h2>
-    <p>双方各有 $500 虚拟余额，每局各押 $50。只有一方猜对时，赢家拿走对方的 $50。双方同对、同错或掷出 7 点，余额不变。</p>
-    <a class="button main" href="lab.html?mode=duel">开始双骰对局<svg><use href="#arrow"/></svg></a>
+    <p>选好大小后直接投掷，电脑会自动选择。也可以切换为同屏双人。双方各有 $500 虚拟余额，每局各押 $50。只有一方猜对时，赢家拿走对方的 $50。双方同对、同错或掷出 7 点，余额不变。</p>
+    <a class="button main" href="lab.html?mode=duel&amp;v=2">开始双骰对局<svg><use href="#arrow"/></svg></a>
    </div>
    <div class="score" aria-label="两枚骰子总点数"><div>小<b>2 – 6</b></div><div>和<b>7</b></div><div>大<b>8 – 12</b></div></div>
   </div>
@@ -72,7 +72,7 @@
     <details><summary>点数是怎么产生的？</summary><p>程序根据骰子停稳后的朝向读取点数。默认离线，初始条件相同就能复现结果。打开「大气噪声」后，RANDOM.ORG 提供的噪声只用于初始姿态和速度。偏心会影响落点概率，不保证每面等概率。</p></details>
     <details><summary>如何连续投掷和导出记录？</summary><p>打开「连续投掷」即可自动记录。点击停止、关闭开关或按空格键，当前轮完成后就会停止。点「导出 Excel」保存各组点数、合计、物理参数和对局结果。连续模式不参与押注。</p></details>
     <details><summary>离线版怎么用？</summary><p>点击「下载离线版」，解压后用支持 WebGL 2 和 WebAssembly 的浏览器打开 HTML 文件。只有开启大气噪声时需要联网。记录保存在当前浏览器，换设备前请先导出。</p></details>
-    <details><summary>对局余额可以提现吗？</summary><p>余额只用于同屏对局计分。没有充值、转账或提现功能。余额不足时可以重置，之前的投掷记录会保留。</p></details>
+    <details><summary>对局余额可以提现吗？</summary><p>余额只用于本地对局计分。没有充值、转账或提现功能。余额不足时可以重置，之前的投掷记录会保留。</p></details>
    </div>
  </section>
 </main>

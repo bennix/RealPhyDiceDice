@@ -2,7 +2,7 @@ import { init, Throw, resting, DT, SIDE, extent, massProperties, DEFAULT_IMPULSE
 import { loadAtmosphere, needsSamples } from './atmosphere.js'
 import { createRenderer } from './render.js'
 import { download } from './excel.js'
-import { START, STAKE, canPlay, settle, outcome } from './duel.js'
+import { START, STAKE, canPlay, settle, outcome, computerPick } from './duel.js'
 
 const $ = selector => document.querySelector(selector)
 const byId = id => document.getElementById(id)
@@ -16,6 +16,7 @@ let rounds=[], visibleRows=50
 let settled=false
 let batchStart=0, resume
 let balance=START, picks=['',''], verdict='', previousCount=6
+let automatic=true
 const seats=document.querySelectorAll('[data-seat]')
 
 function updateDuel() {
@@ -26,13 +27,21 @@ function updateDuel() {
   byId('mine').textContent='$'+balance
   byId('theirs').textContent='$'+(2*START-balance)
   byId('restart').disabled=busy
+  byId('opponent').disabled=busy
+  byId('opponent').textContent=automatic?'切换同屏双人':'切换电脑对家'
+  byId('duelHint').textContent=automatic?'我方选好后直接投掷，电脑自动选。':'双方各选一次再投掷。'
+  byId('rivalName').textContent=automatic?'电脑对家':'对家'
+  byId('autoPick').hidden=!automatic
+  byId('autoPick').textContent=picks[1]?'押'+picks[1]:'自动选择'
   const selected=picks.filter(Boolean).length
   for(const button of seats) {
+    button.hidden=automatic && button.dataset.seat==='1'
     button.disabled=busy || !canPlay(balance)
     button.setAttribute('aria-pressed',String(picks[button.dataset.seat]===button.textContent))
   }
   byId('verdict').textContent=verdict || (!canPlay(balance)?'余额不足，重置后可再对局':
-    selected===1?'等待'+(picks[0]?'对家':'我方')+'选择':
+    selected===1 && automatic?'已押'+picks[0]+' · 请投掷':
+    selected===1?'请'+(picks[0]?'右侧对家':'左侧我方')+'选择':
     selected===2?'双方已押注 · 各 $'+STAKE:'每方押 $'+STAKE+' · 虚拟美元')
 }
 
@@ -65,7 +74,7 @@ function history() {
     faces.append(line)
     if (duel) {
       const detail=document.createElement('small')
-      detail.textContent='我方押'+duel.picks[0]+'，对家押'+duel.picks[1]+' · '+outcome(duel)
+      detail.textContent='我方押'+duel.picks[0]+'，'+(duel.automatic?'电脑':'对家')+'押'+duel.picks[1]+' · '+outcome(duel)
       faces.append(detail)
     }
     values.forEach((value,j)=>{
@@ -100,7 +109,7 @@ function controls() {
   roll.disabled=busy && !keepGoing && !request
   icon(roll,keepGoing || request?'stop':'cast')
   roll.querySelector('span').textContent=busy ?
-    (keepGoing?'停止连投':request?'取消获取':'投掷中…') : '投掷骰子'
+    (keepGoing?'停止连投':request?'取消获取':'投掷中…') : picks[0] && automatic?'确认并投掷':'投掷骰子'
   roll.title=keepGoing?'按空格停止连投':'按住按钮或空格键蓄力，松开投掷'
   byId('progress').hidden=!keepGoing
   byId('progress').textContent='本次已记录 '+(rounds.length-batchStart)+' 轮'
@@ -237,7 +246,7 @@ function stop() {
 async function cast(impulse,continuous=false) {
   if (busy) return
   const wager=count===2 && !continuous && picks.some(Boolean)
-  if (wager && !picks.every(Boolean)) {
+  if (wager && !automatic && !picks.every(Boolean)) {
     controls()
     notice('请双方都选择大小，或再次点击取消选择。',2300)
     return
@@ -267,6 +276,10 @@ async function cast(impulse,continuous=false) {
         notice()
         controls()
       }
+      if (wager && automatic && !picks[1]) {
+        picks[1]=computerPick(poses[1],impulse)
+        updateDuel()
+      }
       const {values,cycles}=await animate(impulse,loading)
       retry=!values.length
       if (retry) {
@@ -275,8 +288,9 @@ async function cast(impulse,continuous=false) {
       } else {
         const duel=wager ? settle(balance,picks,values) : undefined
         if (duel) {
+          duel.automatic=automatic
           balance=duel.balance
-          verdict=(values[0]+values[1])+' 点 · '+outcome(duel)
+          verdict=(automatic?'电脑押'+picks[1]+' · ':'')+(values[0]+values[1])+' 点 · '+outcome(duel)
           picks=['','']
           notice(verdict,3200)
         }
@@ -298,6 +312,7 @@ async function cast(impulse,continuous=false) {
     else notice(request && error instanceof TypeError ?
       '无法获取大气噪声，本轮未开始。可关闭大气噪声后离线投掷。' : error.message,7000)
   } finally {
+    if (automatic) picks[1]=''
     request=null
     busy=keepGoing=false
     altitude.hidden=true
@@ -465,6 +480,13 @@ async function start() {
   preview(new URLSearchParams(location.search).get('mode')==='duel'?2:count)
   camera()
   await init()
+  byId('opponent').onclick=()=>{
+    automatic=!automatic
+    picks=['','']
+    verdict=''
+    notice()
+    controls()
+  }
   byId('duelMode').onclick=()=>{
     if (count!==2) previousCount=count
     preview(count===2?previousCount:2)

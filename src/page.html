@@ -79,11 +79,13 @@
         <small>2–6 小　7 和　8–12 大</small>
       </div>
       <div class="player rival">
-        <div>对家 <strong id="theirs">$500</strong></div>
+        <div><span id="rivalName">电脑对家</span> <strong id="theirs">$500</strong></div>
+        <output id="autoPick">自动选择</output>
         <button data-seat="1" aria-pressed="false" aria-label="对家押小">小</button>
         <button data-seat="1" aria-pressed="false" aria-label="对家押大">大</button>
       </div>
-      <div class="duel-note">双方各选一次再投掷，同对或同错不输赢。<button id="restart">重置余额</button></div>
+      <div class="duel-note"><span id="duelHint">我方选好后直接投掷，电脑自动选。</span>
+        <button id="opponent">切换同屏双人</button> · <button id="restart">重置余额</button></div>
     </section>
     <section class="controls" aria-label="投掷控制">
       <div class="count">
